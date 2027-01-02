@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wsdfghjk573nm-create.github.io/suryadeep-ai/sitemap.xml

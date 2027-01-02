@@ -1,1 +1,41 @@
-{"name": "Suryadeep AI Phone", "short_name": "Suryadeep AI", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#111111", "icons": [{"src": "logo192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}], "id": "./"}
+{
+  "name": "Suryadeep AI Phone",
+  "short_name": "Suryadeep AI",
+  "description": "Free offline AI app with Gemma brain, online search, voice, Hindi and English. Made by Parmar Digital company.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false,
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "logo192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

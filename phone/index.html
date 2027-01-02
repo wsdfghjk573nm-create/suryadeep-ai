@@ -11,7 +11,7 @@
 let engine=null,last='',deferred;
 function st(){status.textContent=navigator.onLine?'● Online':'● Offline'}addEventListener('online',st);addEventListener('offline',st);st();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-install.onclick=async()=>{if(deferred){deferred.prompt()}else alert('Tap browser ⋮ menu → Install app / Add to Home screen')};
+install.onclick=async()=>{loadBrain();if(deferred){deferred.prompt()}else alert('Brain downloading. For app icon tap browser ⋮ menu → Install app / Add to Home screen')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 let hist=JSON.parse(localStorage.getItem('suryadeep_hist')||'[]');
 function save(){localStorage.setItem('suryadeep_hist',JSON.stringify(hist.slice(-50)))}

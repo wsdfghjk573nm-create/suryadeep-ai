@@ -4,7 +4,7 @@
 <label>Mode <select id="mode"><option value="auto">Auto</option><option value="offline">Offline</option><option value="online">Online Search</option></select></label>
 <label>Model <select id="model"><option value="built">Small built-in (instant)</option><option value="gemma-2-2b-it-q4f16_1-MLC" selected>Gemma 2B 4-bit (download)</option><option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 0.5B 4-bit (download)</option><option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 1B 4-bit (download, stronger)</option></select></label>
 <button onclick="loadBrain()">Download Brain</button><div id="prog"></div>
-<div id="chat"></div>
+<button onclick="makeGame()">Make Game</button><div id="chat"></div>
 <input id="q" placeholder="Ask anything / कुछ पूछो"><button onclick="ask()">Send</button><button class="light" onclick="voice()">🎤 Voice</button><button class="light" onclick="speakLast()">🔊 Speak</button>
 <p><small>Made by Parmar Digital company. History saved only on this phone.</small></p></main>
 <script>
@@ -26,4 +26,4 @@ async function searchWeb(v){let r=await fetch('https://api.duckduckgo.com/?q='+e
 async function ask(){let v=q.value.trim();if(!v)return;q.value='';add(v,'me');let fresh=/today|latest|news|live|score|price|current|आज|खबर/i.test(v);let useSearch=navigator.onLine&&(mode.value=='online'||(mode.value=='auto'&&fresh));let d=add('Thinking...','',false);try{let ans;if(useSearch){ans=await searchWeb(v)}else if(engine){let r=await engine.chat.completions.create({messages:[{role:'system',content:'You are Suryadeep AI made by Parmar Digital company. Answer in user language, English or Hindi.'},{role:'user',content:v}]});ans=r.choices[0].message.content}else ans=built(v);d.textContent=ans;last=ans;hist.push({t:ans,c:''});save()}catch(e){d.textContent='Error: '+e.message}}
 function voice(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('Voice not supported in this browser');return}let r=new R();r.lang='hi-IN';r.onresult=e=>{q.value=e.results[0][0].transcript;ask()};r.start()}
 function speakLast(){let u=new SpeechSynthesisUtterance(last||'Hello');u.lang=/[\u0900-\u097F]/.test(last)?'hi-IN':'en-IN';speechSynthesis.speak(u)}
-</script></body></html>
+function makeGame(){let t=prompt("Game topic? snake car maths");if(!t)return;let h="<!doctype html><title>"+t+" Game</title><body style=font-family:system-ui;text-align:center><h1>"+t+" Game</h1><button onclick=s++;this.textContent='Score '+s>Start</button><script>let s=0<\/script>";let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download=t+"-game.html";a.click()}</script></body></html>
